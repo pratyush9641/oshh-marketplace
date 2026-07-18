@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Sell on Oshh — Seller Hub</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a1235f'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='Arial' font-weight='800'>O</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --berry:#a1235f; --berry-dark:#7c1848; --berry-soft:#fdeef6;
+    --green:#0c831f; --green-soft:#e7f6e9;
+    --ink:#1c1c28; --muted:#6f6f80; --line:#ececf1;
+    --bg:#f8f8fb; --card:#fff; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.5;padding-bottom:40px}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  input,select,textarea{font-family:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+
+  header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line)}
+  .head-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .b-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--berry),#d63384);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff}
+  .brand b{font-size:16px;font-weight:900;display:block;line-height:1.1}
+  .brand small{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+  .btn-out{background:#f1f1f5;color:var(--muted);font-weight:700;font-size:12.5px;padding:9px 15px;border-radius:10px}
+  .link-store{color:var(--berry);font-weight:700;font-size:12.5px;text-decoration:none}
+
+  .demo-note{background:#fff8e6;border:1px solid #f5e3ad;color:#8a6d1a;font-size:12px;border-radius:12px;padding:10px 13px;margin:14px 0;line-height:1.5}
+
+  /* auth */
+  .hero{padding:28px 0 6px;text-align:center}
+  .hero h1{font-size:24px;font-weight:900;letter-spacing:-.4px}
+  .hero h1 span{color:var(--berry)}
+  .hero p{color:var(--muted);font-size:13.5px;max-width:430px;margin:8px auto 0}
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+  .perks div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+  .perks .ic{font-size:20px;margin-bottom:4px}
+  .perks b{font-size:11px;font-weight:700;display:block;line-height:1.3}
+  .auth-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;max-width:440px;margin:0 auto}
+  .auth-tabs{display:flex;background:#f1f1f5;border-radius:11px;padding:4px;margin-bottom:18px}
+  .auth-tabs button{flex:1;padding:9px;border-radius:8px;font-weight:700;font-size:13px;color:var(--muted)}
+  .auth-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.07)}
+  .fld{margin-bottom:12px}
+  .fld label{font-size:12px;font-weight:700;color:#48485c;display:block;margin-bottom:5px}
+  .fld input,.fld select,.fld textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;font-size:14px;outline:none;background:#fafafd;transition:.2s}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--berry);background:#fff}
+  .fld-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-primary{width:100%;background:var(--berry);color:#fff;font-weight:800;font-size:15px;padding:14px;border-radius:12px;transition:.2s}
+  .btn-primary:hover{background:var(--berry-dark)}
+  .auth-fine{font-size:11px;color:#a5a5b5;text-align:center;margin-top:12px;line-height:1.5}
+
+  /* dashboard */
+  .welcome{padding:18px 0 4px}
+  .welcome h2{font-size:20px;font-weight:900}
+  .welcome p{color:var(--muted);font-size:13px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
+  @media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px}
+  .stat b{font-size:19px;font-weight:900;display:block}
+  .stat span{font-size:11px;color:var(--muted);font-weight:600}
+  .stat.hl{background:var(--green-soft);border-color:#cde9d2}
+  .stat.hl b{color:var(--green)}
+
+  .tabs{display:flex;gap:7px;margin:10px 0 16px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex-shrink:0;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:13px;padding:9px 16px;border-radius:99px;color:var(--muted)}
+  .tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  /* product rows */
+  .p-row{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;margin-bottom:10px;align-items:center}
+  .p-thumb{width:58px;height:58px;border-radius:12px;background:var(--berry-soft);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden;position:relative}
+  .p-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .p-info{flex:1;min-width:0}
+  .p-info b{font-size:13.5px;font-weight:700;display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-info small{font-size:11.5px;color:var(--muted)}
+  .p-info .pr{font-size:13px;font-weight:800;margin-top:2px;display:block}
+  .p-info .pr s{color:#a0a0b0;font-weight:500;font-size:11px}
+  .p-acts{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0}
+  .mini-btns{display:flex;gap:6px}
+  .mini{font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:8px}
+  .mini.edit{background:#eef2ff;color:#3b5bdb}
+  .mini.del{background:#fdecec;color:#c92a2a}
+  .switch{position:relative;width:40px;height:22px;background:#d5d5de;border-radius:99px;transition:.2s;cursor:pointer}
+  .switch.on{background:var(--green)}
+  .switch::after{content:"";position:absolute;top:2.5px;left:3px;width:17px;height:17px;background:#fff;border-radius:50%;transition:.2s}
+  .switch.on::after{left:20px}
+  .sw-lbl{font-size:10px;font-weight:700;color:var(--muted)}
+
+  .empty{text-align:center;padding:44px 18px;color:var(--muted)}
+  .empty .e-ic{font-size:44px;margin-bottom:10px}
+  .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+  .empty p{font-size:12.5px}
+
+  /* add form */
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .photo-drop{border:2px dashed #d9d9e3;border-radius:14px;padding:18px;text-align:center;cursor:pointer;transition:.2s;margin-bottom:14px;position:relative;overflow:hidden;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  .photo-drop:hover{border-color:var(--berry)}
+  .photo-drop .pd-ic{font-size:26px}
+  .photo-drop b{font-size:13px}
+  .photo-drop small{font-size:11px;color:var(--muted)}
+  .photo-drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .photo-drop .pd-change{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px}
+  .chk{display:flex;align-items:center;gap:10px;background:#fafafd;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;margin-bottom:12px;cursor:pointer}
+  .chk input{width:17px;height:17px;accent-color:var(--berry)}
+  .chk b{font-size:13px}
+  .chk small{font-size:11.5px;color:var(--muted);display:block}
+  .btn-cancel{width:100%;background:#f1f1f5;color:var(--muted);font-weight:700;font-size:13.5px;padding:12px;border-radius:12px;margin-top:8px;display:none}
+
+  /* orders */
+  .o-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+  .o-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .o-head b{font-size:13.5px}
+  .o-chip{background:var(--berry-soft);color:var(--berry);font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:99px}
+  .o-meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .o-item{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-top:1px dashed var(--line)}
+  .o-earn{background:var(--green-soft);border-radius:10px;padding:9px 12px;margin-top:9px;font-size:12.5px;font-weight:700;color:var(--green);display:flex;justify-content:space-between}
+  .o-earn small{font-weight:600;color:#4c8a56}
+
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:11px 20px;border-radius:12px;z-index:1500;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <div class="b-mark">O</div>
+      <div><b>Oshh Seller Hub</b><small>marketplace</small></div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <a class="link-store" href="index.html">← Store</a>
+      <button class="btn-out hidden" id="btnLogout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ═══════ AUTH VIEW ═══════ -->
+  <div id="authView">
+    <div class="hero">
+      <h1>Sell on <span>Oshh</span> 🏪</h1>
+      <p>India's discreet sexual-wellness marketplace. List your products, we bring the customers — you keep 90% of every sale.</p>
+    </div>
+    <div class="perks">
+      <div><div class="ic">💸</div><b>Only 10% commission</b></div>
+      <div><div class="ic">📦</div><b>Plain-box shipping by platform</b></div>
+      <div><div class="ic">⚡</div><b>Products live instantly</b></div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button id="tabReg" class="on" onclick="authTab('reg')">Create shop</button>
+        <button id="tabLog" onclick="authTab('log')">Login</button>
+      </div>
+      <div id="regForm">
+        <div class="fld"><label>Shop name (shown to customers)</label><input id="rShop" placeholder="e.g. CupidCare Traders"></div>
+        <div class="fld"><label>Your name</label><input id="rName" placeholder="Owner / manager name"></div>
+        <div class="fld-row">
+          <div class="fld"><label>Phone (login ID)</label><input id="rPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></div>
+          <div class="fld"><label>4-digit PIN</label><input id="rPin" inputmode="numeric" maxlength="4" type="password" placeholder="••••"></div>
+        </div>
+        <button class="btn-primary" onclick="registerSeller()">Open my shop →</button>
+      </div>
+      <div id="logForm" class="hidden">
+        <div class="fld"><label>Phone</label><input id="lPhone" inputmode="numeric" maxlength="10" placeholder="Registered mobile"></div>
+        <div class="fld"><label>PIN</label><input id="lPin" inputmode="numeric" maxlength="4" type="password" placeholder="••••"></div>
+        <button class="btn-primary" onclick="loginSeller()">Login →</button>
+      </div>
+      <div class="auth-fine">Demo portal — seller data stays in this browser only. In the live marketplace this becomes a real account with KYC &amp; GST verification.</div>
+    </div>
+  </div>
+
+  <!-- ═══════ DASHBOARD VIEW ═══════ -->
+  <div id="dashView" class="hidden">
+    <div class="welcome"><h2 id="wShop">Namaste 👋</h2><p id="wSub">Your shop dashboard</p></div>
+    <div class="demo-note">🧪 <b>Demo mode:</b> your products go live on the Oshh store instantly (same browser). The real marketplace adds admin review, KYC and payouts.</div>
+    <div class="stats" id="statsRow"></div>
+    <div class="tabs">
+      <button id="tb-products" class="on" onclick="showTab('products')">🗂️ My Products</button>
+      <button id="tb-add" onclick="showTab('add')">➕ Add Product</button>
+      <button id="tb-orders" onclick="showTab('orders')">📦 Orders</button>
+    </div>
+
+    <div id="view-products"></div>
+
+    <div id="view-add" class="hidden">
+      <div class="form-card">
+        <div class="photo-drop" id="photoDrop" onclick="document.getElementById('photoFile').click()">
+          <div class="pd-ic">📷</div><b>Add product photo</b><small>optional — tap to choose · auto-compressed</small>
+        </div>
+        <input type="file" id="photoFile" accept="image/*" style="display:none" onchange="handlePhoto(this)">
+        <div class="fld"><label>Product name</label><input id="fName" placeholder="e.g. Ultra Soft Blindfold"></div>
+        <div class="fld-row">
+          <div class="fld"><label>Category</label><select id="fCat">
+            <option value="condoms">Condoms</option><option value="lube">Lubricants</option>
+            <option value="wellness">Wellness & Hygiene</option><option value="books">Books</option>
+            <option value="cards">Cards & Games</option><option value="toys">Massagers & Toys</option>
+            <option value="bdsm">Kink (Beginner)</option></select></div>
+          <div class="fld"><label>Pack / size label</label><input id="fQty" placeholder="e.g. Pack of 10 · 100 ml"></div>
+        </div>
+        <div class="fld-row">
+          <div class="fld"><label>Selling price (₹)</label><input id="fPrice" inputmode="numeric" placeholder="249"></div>
+          <div class="fld"><label>MRP (₹)</label><input id="fMrp" inputmode="numeric" placeholder="399"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="fAdult"><span><b>18+ product</b><small>massagers, kink items, adult games — shows the 18+ badge</small></span></label>
+        <div class="fld"><label>Description (1–2 honest sentences)</label><textarea id="fDesc" rows="2" placeholder="What is it, who is it for, why is it good?"></textarea></div>
+        <div class="fld"><label>Highlights (up to 3)</label>
+          <input id="fHi1" placeholder="Highlight 1" style="margin-bottom:7px">
+          <input id="fHi2" placeholder="Highlight 2" style="margin-bottom:7px">
+          <input id="fHi3" placeholder="Highlight 3">
+        </div>
+        <button class="btn-primary" id="btnSave" onclick="saveProduct()">List product on Oshh →</button>
+        <button class="btn-cancel" id="btnCancel" onclick="cancelEdit()">Cancel editing</button>
+      </div>
+    </div>
+
+    <div id="view-orders"></div>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ═══════ shared storage keys ═══════ */
+const K_SELLERS="oshh_sellers", K_SESSION="oshh_seller_session", K_SP="oshh_seller_products", K_ORDERS="oshh_orders", K_COMM="oshh_commission";
+const CAT_NAMES={condoms:"Condoms",lube:"Lubricants",wellness:"Wellness & Hygiene",books:"Books",cards:"Cards & Games",toys:"Massagers & Toys",bdsm:"Kink (Beginner)"};
+const CAT_EMOJI={condoms:"🛡️",lube:"💧",wellness:"🌿",books:"📚",cards:"🎴",toys:"✨",bdsm:"🎀"};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const rup=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const commission=()=>load(K_COMM,10);
+
+let photoData=null, editingId=null;
+
+/* ═══════ auth ═══════ */
+function authTab(t){
+  document.getElementById("tabReg").classList.toggle("on",t==="reg");
+  document.getElementById("tabLog").classList.toggle("on",t==="log");
+  document.getElementById("regForm").classList.toggle("hidden",t!=="reg");
+  document.getElementById("logForm").classList.toggle("hidden",t!=="log");
+}
+function registerSeller(){
+  const shop=document.getElementById("rShop").value.trim();
+  const name=document.getElementById("rName").value.trim();
+  const phone=document.getElementById("rPhone").value.trim();
+  const pin=document.getElementById("rPin").value.trim();
+  if(!shop||!name||phone.length!==10||pin.length!==4){toast("Fill all fields (10-digit phone, 4-digit PIN)");return}
+  const sellers=load(K_SELLERS,[]);
+  if(sellers.some(s=>s.phone===phone)){toast("This phone already has a shop — use Login");return}
+  const s={id:"s"+Date.now(),shop,name,phone,pin,joined:new Date().toISOString()};
+  sellers.push(s); save(K_SELLERS,sellers);
+  localStorage.setItem(K_SESSION,s.id);
+  toast("Shop created 🎉"); boot();
+}
+function loginSeller(){
+  const phone=document.getElementById("lPhone").value.trim();
+  const pin=document.getElementById("lPin").value.trim();
+  const s=load(K_SELLERS,[]).find(x=>x.phone===phone&&x.pin===pin);
+  if(!s){toast("Wrong phone or PIN");return}
+  localStorage.setItem(K_SESSION,s.id);
+  toast("Welcome back 👋"); boot();
+}
+function logout(){localStorage.removeItem(K_SESSION); boot()}
+const me=()=>load(K_SELLERS,[]).find(s=>s.id===localStorage.getItem(K_SESSION))||null;
+
+/* ═══════ products ═══════ */
+const allSP=()=>load(K_SP,[]);
+const mine=()=>allSP().filter(p=>p.sellerId===me()?.id);
+
+function handlePhoto(inp){
+  const f=inp.files[0]; if(!f) return;
+  const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement("canvas");
+    const max=700, sc=Math.min(1,max/Math.max(img.width,img.height));
+    c.width=img.width*sc; c.height=img.height*sc;
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    photoData=c.toDataURL("image/jpeg",.78);
+    URL.revokeObjectURL(img.src);
+    renderPhotoDrop();
+  };
+  img.src=URL.createObjectURL(f);
+}
+function renderPhotoDrop(){
+  const d=document.getElementById("photoDrop");
+  d.innerHTML = photoData
+    ? `<img src="${photoData}" alt=""><span class="pd-change">Change photo</span>`
+    : `<div class="pd-ic">📷</div><b>Add product photo</b><small>optional — tap to choose · auto-compressed</small>`;
+}
+function saveProduct(){
+  const s=me(); if(!s) return;
+  const name=document.getElementById("fName").value.trim();
+  const cat=document.getElementById("fCat").value;
+  const qty=document.getElementById("fQty").value.trim();
+  const price=parseInt(document.getElementById("fPrice").value,10);
+  const mrp=parseInt(document.getElementById("fMrp").value,10);
+  const desc=document.getElementById("fDesc").value.trim();
+  const adult=document.getElementById("fAdult").checked?1:0;
+  const hi=[1,2,3].map(i=>document.getElementById("fHi"+i).value.trim()).filter(Boolean);
+  if(!name||!qty||!desc){toast("Fill name, pack label and description");return}
+  if(!price||price<1){toast("Enter a valid selling price");return}
+  if(!mrp||mrp<price){toast("MRP must be ≥ selling price");return}
+  const list=allSP();
+  if(editingId){
+    const p=list.find(x=>x.id===editingId&&x.sellerId===s.id); if(!p) return;
+    Object.assign(p,{name,cat,qty,price,mrp,desc,adult,hi,em:CAT_EMOJI[cat]});
+    if(photoData) p.img=photoData;
+    toast("Product updated ✓");
+  }else{
+    list.push({id:"sp"+Date.now(),sellerId:s.id,shop:s.shop,em:CAT_EMOJI[cat],
+      img:photoData||null,name,cat,qty,price,mrp,r:4.2,rc:"new",adult,desc,
+      hi:hi.length?hi:["Genuine product","Plain-box discreet delivery"],live:true,created:new Date().toISOString()});
+    toast("Live on the Oshh store 🎉");
+  }
+  save(K_SP,list);
+  cancelEdit(); renderAll(); showTab("products");
+}
+function startEdit(id){
+  const p=allSP().find(x=>x.id===id); if(!p) return;
+  editingId=id; photoData=p.img||null;
+  document.getElementById("fName").value=p.name;
+  document.getElementById("fCat").value=p.cat;
+  document.getElementById("fQty").value=p.qty;
+  document.getElementById("fPrice").value=p.price;
+  document.getElementById("fMrp").value=p.mrp;
+  document.getElementById("fDesc").value=p.desc;
+  document.getElementById("fAdult").checked=!!p.adult;
+  [1,2,3].forEach(i=>document.getElementById("fHi"+i).value=p.hi[i-1]||"");
+  document.getElementById("btnSave").textContent="Update product ✓";
+  document.getElementById("btnCancel").style.display="block";
+  renderPhotoDrop(); showTab("add");
+}
+function cancelEdit(){
+  editingId=null; photoData=null;
+  ["fName","fQty","fPrice","fMrp","fDesc","fHi1","fHi2","fHi3"].forEach(i=>document.getElementById(i).value="");
+  document.getElementById("fAdult").checked=false;
+  document.getElementById("fCat").value="condoms";
+  document.getElementById("btnSave").textContent="List product on Oshh →";
+  document.getElementById("btnCancel").style.display="none";
+  renderPhotoDrop();
+}
+function toggleLive(id){
+  const list=allSP(); const p=list.find(x=>x.id===id); if(!p) return;
+  p.live=!p.live; save(K_SP,list); renderAll();
+  toast(p.live?"Product is LIVE on the store":"Product hidden from store");
+}
+function delProduct(id){
+  if(!confirm("Delete this product permanently?")) return;
+  save(K_SP,allSP().filter(x=>x.id!==id)); renderAll(); toast("Product deleted");
+}
+
+/* ═══════ orders ═══════ */
+function myOrders(){
+  const sid=me()?.id;
+  return load(K_ORDERS,[]).map(o=>({...o,myItems:o.items.filter(i=>i.sellerId===sid)})).filter(o=>o.myItems.length);
+}
+
+/* ═══════ render ═══════ */
+function renderStats(){
+  const os=myOrders();
+  const gross=os.reduce((s,o)=>s+o.myItems.reduce((a,i)=>a+i.price*i.q,0),0);
+  const net=gross*(1-commission()/100);
+  document.getElementById("statsRow").innerHTML=`
+    <div class="stat"><b>${mine().filter(p=>p.live).length}</b><span>Live products</span></div>
+    <div class="stat"><b>${os.length}</b><span>Orders received</span></div>
+    <div class="stat"><b>${rup(gross)}</b><span>Gross sales</span></div>
+    <div class="stat hl"><b>${rup(net)}</b><span>You earn (after ${commission()}%)</span></div>`;
+}
+function renderProducts(){
+  const list=mine();
+  document.getElementById("view-products").innerHTML = list.length ? list.map(p=>`
+    <div class="p-row">
+      <div class="p-thumb">${p.img?`<img src="${p.img}" alt="">`:p.em}</div>
+      <div class="p-info">
+        <b>${p.name}</b>
+        <small>${CAT_NAMES[p.cat]} · ${p.qty}${p.adult?" · 18+":""}</small>
+        <span class="pr">${rup(p.price)} <s>${rup(p.mrp)}</s></span>
+      </div>
+      <div class="p-acts">
+        <div style="display:flex;align-items:center;gap:6px"><span class="sw-lbl">${p.live?"LIVE":"OFF"}</span><div class="switch ${p.live?'on':''}" onclick="toggleLive('${p.id}')"></div></div>
+        <div class="mini-btns">
+          <button class="mini edit" onclick="startEdit('${p.id}')">Edit</button>
+          <button class="mini del" onclick="delProduct('${p.id}')">Delete</button>
+        </div>
+      </div>
+    </div>`).join("") : `
+    <div class="empty"><div class="e-ic">🗂️</div><b>No products yet</b><p>Tap “➕ Add Product” — it goes live on the Oshh store instantly.</p></div>`;
+}
+function renderOrders(){
+  const os=myOrders();
+  document.getElementById("view-orders").innerHTML = os.length ? os.map(o=>{
+    const gross=o.myItems.reduce((a,i)=>a+i.price*i.q,0);
+    const net=gross*(1-commission()/100);
+    const ph=o.buyer.phone? o.buyer.phone.slice(0,2)+"XXXXXX"+o.buyer.phone.slice(-2) : "—";
+    return `<div class="o-card">
+      <div class="o-head"><b>${o.oid}</b><span class="o-chip">${o.pay==="cod"?"COD":"PREPAID"}</span></div>
+      <div class="o-meta">${new Date(o.date).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${o.buyer.name} · ${ph} · PIN ${o.buyer.pin||"—"}</div>
+      ${o.myItems.map(i=>`<div class="o-item"><span>${i.name} × ${i.q}</span><b>${rup(i.price*i.q)}</b></div>`).join("")}
+      <div class="o-earn"><span>Your payout <small>(after ${commission()}% platform fee)</small></span><span>${rup(net)}</span></div>
+    </div>`}).join("") : `
+    <div class="empty"><div class="e-ic">📦</div><b>No orders yet</b><p>When a customer buys your product on the store, it appears here with your payout.</p></div>`;
+}
+function renderAll(){renderStats();renderProducts();renderOrders()}
+
+function showTab(t){
+  ["products","add","orders"].forEach(x=>{
+    document.getElementById("view-"+x).classList.toggle("hidden",x!==t);
+    document.getElementById("tb-"+x).classList.toggle("on",x===t);
+  });
+}
+
+let toastTimer=null;
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2000)}
+
+/* ═══════ boot ═══════ */
+function boot(){
+  const s=me();
+  document.getElementById("authView").classList.toggle("hidden",!!s);
+  document.getElementById("dashView").classList.toggle("hidden",!s);
+  document.getElementById("btnLogout").classList.toggle("hidden",!s);
+  if(s){
+    document.getElementById("wShop").textContent="Namaste, "+s.shop+" 👋";
+    document.getElementById("wSub").textContent=s.name+" · seller since "+new Date(s.joined).toLocaleDateString("en-IN",{month:"short",year:"numeric"});
+    renderAll(); showTab("products");
+  }
+}
+boot();
+</script>
+</body>
+</html>

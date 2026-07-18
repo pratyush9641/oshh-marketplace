@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- NOTE FOR SETUP: demo is hidden from Google until you launch. Remove the next line when going live. -->
+<meta name="robots" content="noindex">
+<title>Oshh — Sexual Wellness Store | 100% Discreet Delivery in Kolkata</title>
+<meta name="description" content="Oshh — India's friendly sexual wellness store. Condoms, lubricants, intimate hygiene, books, couple games & more. Plain packaging, private billing, delivered in 24–48 hrs.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a1235f'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='Arial' font-weight='800'>O</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --berry:#a1235f; --berry-dark:#7c1848; --berry-soft:#fdeef6;
+    --green:#0c831f; --green-soft:#e7f6e9;
+    --ink:#1c1c28; --muted:#6f6f80; --line:#ececf1;
+    --bg:#f8f8fb; --card:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 30px -12px rgba(28,28,40,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.5;padding-bottom:76px}
+  @media(min-width:900px){body{padding-bottom:0}}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  input{font-family:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 14px}
+
+  /* ═══════ AGE GATE ═══════ */
+  #ageGate{position:fixed;inset:0;z-index:2000;background:rgba(20,8,16,.75);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:20px}
+  .age-card{background:#fff;border-radius:22px;max-width:400px;width:100%;padding:34px 26px;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+  .age-logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--berry),#d63384);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;margin:0 auto 16px}
+  .age-card h2{font-size:21px;font-weight:800;margin-bottom:8px}
+  .age-card p{color:var(--muted);font-size:13.5px;margin-bottom:22px}
+  .age-yes{display:block;width:100%;background:var(--berry);color:#fff;font-weight:700;font-size:15px;padding:15px;border-radius:13px;margin-bottom:10px;transition:.2s}
+  .age-yes:hover{background:var(--berry-dark)}
+  .age-no{display:block;width:100%;background:#f1f1f5;color:var(--muted);font-weight:600;font-size:14px;padding:13px;border-radius:13px}
+  .age-fine{font-size:11px;color:#a5a5b5;margin-top:16px;line-height:1.5}
+
+  /* ═══════ HEADER ═══════ */
+  header{position:sticky;top:0;z-index:900;background:#fff;border-bottom:1px solid var(--line)}
+  .head-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 6px;max-width:1120px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .brand .b-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--berry),#d63384);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;color:#fff}
+  .brand-txt b{font-size:18px;font-weight:900;letter-spacing:-.3px;display:block;line-height:1.1}
+  .brand-txt small{font-size:10.5px;color:var(--muted);font-weight:600}
+  .deliv{line-height:1.25;flex:1;min-width:0}
+  .deliv b{font-size:13px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .deliv span{font-size:11.5px;color:var(--muted);font-weight:600}
+  .head-cart{display:flex;align-items:center;gap:7px;background:var(--berry);color:#fff;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:12px;position:relative;transition:.2s;flex-shrink:0}
+  .head-cart:hover{background:var(--berry-dark)}
+  .head-cart .badge{position:absolute;top:-7px;right:-7px;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #fff;display:none}
+  .head-cart .badge.on{display:flex}
+  .search-row{max-width:1120px;margin:0 auto;padding:6px 14px 10px}
+  .search-box{display:flex;align-items:center;gap:10px;background:#f4f4f8;border:1.5px solid var(--line);border-radius:13px;padding:12px 15px;transition:.2s}
+  .search-box:focus-within{border-color:var(--berry);background:#fff;box-shadow:0 0 0 4px var(--berry-soft)}
+  .search-box svg{flex-shrink:0;opacity:.45}
+  .search-box input{border:none;outline:none;background:transparent;width:100%;font-size:14.5px;font-weight:500}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 12px;max-width:1120px;margin:0 auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex-shrink:0;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-weight:600;font-size:13px;padding:8px 15px;border-radius:99px;transition:.18s;display:flex;align-items:center;gap:6px}
+  .chip:hover{border-color:var(--berry)}
+  .chip.on{background:var(--berry);border-color:var(--berry);color:#fff}
+
+  /* ═══════ PROMO BANNERS ═══════ */
+  .banners{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 14px 4px;max-width:1120px;margin:0 auto;scrollbar-width:none}
+  .banners::-webkit-scrollbar{display:none}
+  .banner{flex:0 0 88%;max-width:520px;scroll-snap-align:start;border-radius:18px;padding:26px 24px;color:#fff;position:relative;overflow:hidden;min-height:132px;display:flex;flex-direction:column;justify-content:center}
+  @media(min-width:900px){.banner{flex:1}}
+  .banner .b-kick{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+  .banner h3{font-size:21px;font-weight:900;line-height:1.2;margin-bottom:4px;letter-spacing:-.3px}
+  .banner p{font-size:12.5px;opacity:.92;font-weight:500}
+  .banner .b-emoji{position:absolute;right:14px;bottom:8px;font-size:58px;opacity:.3}
+  .bn-1{background:linear-gradient(120deg,#a1235f,#d63384)}
+  .bn-2{background:linear-gradient(120deg,#1c1c28,#3a3a52)}
+  .bn-3{background:linear-gradient(120deg,#0c6b3d,#14a05a)}
+  .bn-4{background:linear-gradient(120deg,#4c1d95,#8b5cf6)}
+
+  /* ═══════ TRUST STRIP ═══════ */
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px;max-width:1120px;margin:0 auto}
+  .trust div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 8px;text-align:center}
+  .trust .t-ic{font-size:22px;margin-bottom:5px}
+  .trust b{font-size:11px;font-weight:700;display:block;line-height:1.3}
+  @media(min-width:700px){.trust b{font-size:12.5px}}
+
+  /* ═══════ SECTIONS & CARDS ═══════ */
+  .sec{padding:18px 0 6px;max-width:1120px;margin:0 auto}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 14px;margin-bottom:12px}
+  .sec-head h2{font-size:19px;font-weight:800;letter-spacing:-.3px}
+  .sec-head span{font-size:12.5px;color:var(--berry);font-weight:700}
+  .rail{display:flex;gap:11px;overflow-x:auto;padding:2px 14px 14px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail .p-card{flex:0 0 168px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;padding:0 14px 14px}
+  @media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:820px){.grid{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:1020px){.grid{grid-template-columns:repeat(5,1fr)}}
+
+  .p-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s;cursor:pointer;position:relative}
+  .p-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .p-img{position:relative;aspect-ratio:1/.92;display:flex;align-items:center;justify-content:center;font-size:52px}
+  .p-img .off{position:absolute;top:8px;left:8px;background:var(--berry);color:#fff;font-size:10px;font-weight:800;padding:4px 7px;border-radius:7px;letter-spacing:.3px}
+  .p-img .adult{position:absolute;top:8px;right:8px;background:#1c1c28;color:#fff;font-size:9.5px;font-weight:800;padding:4px 6px;border-radius:7px}
+  /* real product photos (optional img field) — emoji is the fallback */
+  .p-img .off,.p-img .adult{z-index:2}
+  .p-img img,.ps-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .c-img{overflow:hidden;position:relative}
+  .c-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .p-body{padding:10px 11px 12px;display:flex;flex-direction:column;flex:1}
+  .p-name{font-size:13px;font-weight:600;line-height:1.35;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+  .p-qty{font-size:11.5px;color:var(--muted);font-weight:500;margin-bottom:5px}
+  .p-shop{color:var(--berry);font-weight:700}
+  .p-rate{font-size:11px;font-weight:700;color:var(--green);margin-bottom:7px}
+  .p-rate small{color:#9a9aab;font-weight:500}
+  .p-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+  .p-price b{font-size:14.5px;font-weight:800;display:block;line-height:1.1}
+  .p-price s{font-size:11px;color:#a0a0b0;font-weight:500}
+  .add-zone{flex-shrink:0}
+  .btn-add{background:#fff;border:1.5px solid var(--green);color:var(--green);font-weight:800;font-size:12.5px;letter-spacing:.5px;padding:8px 18px;border-radius:10px;transition:.18s}
+  .btn-add:hover{background:var(--green-soft)}
+  .stepper{display:flex;align-items:center;background:var(--green);border-radius:10px;overflow:hidden}
+  .stepper button{color:#fff;font-size:16px;font-weight:800;width:30px;height:34px;display:flex;align-items:center;justify-content:center}
+  .stepper span{color:#fff;font-weight:800;font-size:13px;min-width:22px;text-align:center}
+
+  /* category tile colours */
+  .tile-condoms{background:linear-gradient(145deg,#e8f1fd,#d4e6fb)}
+  .tile-lube{background:linear-gradient(145deg,#e0f6f8,#cceef2)}
+  .tile-wellness{background:linear-gradient(145deg,#eef7e8,#ddf0d4)}
+  .tile-books{background:linear-gradient(145deg,#fdf6e3,#faecc8)}
+  .tile-cards{background:linear-gradient(145deg,#fdeaf1,#fbd7e6)}
+  .tile-toys{background:linear-gradient(145deg,#f3eafb,#e7d7f6)}
+  .tile-bdsm{background:linear-gradient(145deg,#262633,#3a3a4e)}
+
+  /* ═══════ WHY-US ═══════ */
+  .why{max-width:1120px;margin:10px auto 0;padding:22px 14px}
+  .why-card{background:linear-gradient(120deg,#1c1c28,#33334a);border-radius:20px;padding:28px 22px;color:#fff}
+  .why-card h2{font-size:21px;font-weight:900;letter-spacing:-.3px;margin-bottom:16px}
+  .why-card h2 span{color:#ff8fc2}
+  .why-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+  .why-item{display:flex;gap:12px;align-items:flex-start}
+  .why-item .w-ic{font-size:22px;flex-shrink:0;background:rgba(255,255,255,.1);width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .why-item b{font-size:14px;font-weight:700;display:block;margin-bottom:2px}
+  .why-item p{font-size:12.5px;color:#b8b8cc;line-height:1.55}
+
+  /* ═══════ FOOTER ═══════ */
+  footer{background:#fff;border-top:1px solid var(--line);margin-top:26px;padding:30px 14px 20px}
+  .foot-in{max-width:1120px;margin:0 auto}
+  .foot-grid{display:grid;grid-template-columns:1fr;gap:22px;margin-bottom:22px}
+  @media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+  .foot-grid h4{font-size:13px;font-weight:800;margin-bottom:10px}
+  .foot-grid p,.foot-grid li{font-size:12.5px;color:var(--muted);line-height:1.7}
+  .foot-grid ul{list-style:none}
+  .foot-legal{border-top:1px solid var(--line);padding-top:16px;font-size:11px;color:#a0a0b0;line-height:1.7}
+
+  /* ═══════ BOTTOM NAV (mobile) ═══════ */
+  .bnav{position:fixed;bottom:0;left:0;right:0;z-index:850;background:#fff;border-top:1px solid var(--line);display:flex;padding:7px 0 9px}
+  @media(min-width:900px){.bnav{display:none}}
+  .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--muted);position:relative}
+  .bnav button.on{color:var(--berry)}
+  .bnav .b-ic{font-size:19px;line-height:1}
+  .bnav .badge{position:absolute;top:-3px;right:calc(50% - 20px);background:var(--green);color:#fff;font-size:9.5px;font-weight:800;min-width:17px;height:17px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 4px}
+  .bnav .badge.on{display:flex}
+
+  /* ═══════ OVERLAYS (sheet / cart / checkout) ═══════ */
+  .ovl{position:fixed;inset:0;z-index:1000;background:rgba(20,10,18,.55);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center}
+  .ovl.open{display:flex}
+  @media(min-width:700px){.ovl{align-items:center}}
+  .sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;animation:up .28s ease}
+  @media(min-width:700px){.sheet{border-radius:22px;animation:pop .22s ease}}
+  @keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5;border-radius:22px 22px 0 0}
+  .sheet-head b{font-size:16px;font-weight:800}
+  .x-btn{width:32px;height:32px;border-radius:10px;background:#f1f1f5;font-size:15px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center}
+
+  /* product sheet */
+  .ps-img{aspect-ratio:1/.7;display:flex;align-items:center;justify-content:center;font-size:88px;position:relative}
+  .ps-body{padding:18px}
+  .ps-body h3{font-size:18px;font-weight:800;line-height:1.3;margin-bottom:4px}
+  .ps-qty{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:8px}
+  .ps-rate{font-size:12.5px;font-weight:700;color:var(--green);margin-bottom:12px}
+  .ps-rate small{color:#9a9aab;font-weight:500}
+  .ps-price{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .ps-price b{font-size:22px;font-weight:900}
+  .ps-price s{font-size:14px;color:#a0a0b0}
+  .ps-price .off-pill{background:var(--berry-soft);color:var(--berry);font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px}
+  .ps-desc{font-size:13.5px;color:#48485c;line-height:1.65;margin-bottom:14px}
+  .ps-his{margin-bottom:16px}
+  .ps-his li{list-style:none;font-size:13px;color:#48485c;padding:5px 0;display:flex;gap:8px}
+  .ps-his li::before{content:"✓";color:var(--green);font-weight:800}
+  .ps-priv{background:var(--berry-soft);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--berry-dark);font-weight:600;line-height:1.5;margin-bottom:16px}
+  .ps-actions{display:flex;gap:10px}
+  .ps-actions .add-zone{flex:1}
+  .ps-actions .btn-add,.ps-actions .stepper{width:100%;justify-content:center;padding-top:0;padding-bottom:0;height:48px;font-size:14px}
+  .ps-actions .stepper button{height:48px;width:44px}
+  .btn-buy{flex:1;background:var(--berry);color:#fff;font-weight:800;font-size:14px;border-radius:10px;height:48px;transition:.2s}
+  .btn-buy:hover{background:var(--berry-dark)}
+
+  /* cart */
+  .cart-empty{text-align:center;padding:50px 20px}
+  .cart-empty .ce-ic{font-size:52px;margin-bottom:12px}
+  .cart-empty b{font-size:16px;display:block;margin-bottom:6px}
+  .cart-empty p{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .cart-empty button{background:var(--berry);color:#fff;font-weight:700;padding:12px 26px;border-radius:11px}
+  .c-item{display:flex;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);align-items:center}
+  .c-img{width:58px;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+  .c-info{flex:1;min-width:0}
+  .c-info b{font-size:13px;font-weight:600;display:block;line-height:1.3;margin-bottom:2px}
+  .c-info small{font-size:11.5px;color:var(--muted)}
+  .c-info .c-pr{font-size:13.5px;font-weight:800;margin-top:3px;display:block}
+  .savings{background:var(--green-soft);color:var(--green);font-weight:700;font-size:12.5px;padding:11px 18px;display:flex;gap:8px;align-items:center}
+  .bill{padding:16px 18px}
+  .bill h4{font-size:13.5px;font-weight:800;margin-bottom:10px}
+  .bill-row{display:flex;justify-content:space-between;font-size:13px;color:#48485c;padding:4px 0}
+  .bill-row.total{border-top:1px dashed var(--line);margin-top:8px;padding-top:10px;font-weight:800;color:var(--ink);font-size:15px}
+  .bill-row .free{color:var(--green);font-weight:700}
+  .cart-priv{margin:0 18px 14px;background:#f6f6fa;border-radius:12px;padding:11px 13px;font-size:12px;color:var(--muted);line-height:1.5}
+  .cart-cta{position:sticky;bottom:0;background:#fff;padding:12px 18px 16px;border-top:1px solid var(--line)}
+  .btn-checkout{width:100%;background:var(--green);color:#fff;font-weight:800;font-size:15px;padding:15px;border-radius:13px;display:flex;align-items:center;justify-content:space-between;transition:.2s}
+  .btn-checkout:hover{filter:brightness(1.07)}
+
+  /* checkout */
+  .co-steps{display:flex;gap:8px;padding:14px 18px 4px}
+  .co-step{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:#b0b0c0;padding-bottom:8px;border-bottom:2.5px solid var(--line)}
+  .co-step.on{color:var(--berry);border-color:var(--berry)}
+  .co-body{padding:16px 18px}
+  .fld{margin-bottom:12px}
+  .fld label{font-size:12px;font-weight:700;color:#48485c;display:block;margin-bottom:5px}
+  .fld input,.fld textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;font-size:14px;outline:none;transition:.2s;background:#fafafd}
+  .fld input:focus,.fld textarea:focus{border-color:var(--berry);background:#fff}
+  .fld-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pay-opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.18s}
+  .pay-opt:hover{border-color:#c9c9d6}
+  .pay-opt.on{border-color:var(--berry);background:var(--berry-soft)}
+  .pay-opt .po-ic{font-size:22px}
+  .pay-opt b{font-size:13.5px;display:block}
+  .pay-opt small{font-size:11.5px;color:var(--muted);line-height:1.4;display:block}
+  .pay-opt .radio{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid #c9c9d6;flex-shrink:0;position:relative}
+  .pay-opt.on .radio{border-color:var(--berry)}
+  .pay-opt.on .radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--berry)}
+  .co-note{background:#fff8e6;border:1px solid #f5e3ad;border-radius:11px;padding:11px 13px;font-size:12px;color:#8a6d1a;line-height:1.5;margin:4px 0 14px}
+  .btn-primary{width:100%;background:var(--berry);color:#fff;font-weight:800;font-size:15px;padding:15px;border-radius:13px;transition:.2s}
+  .btn-primary:hover{background:var(--berry-dark)}
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed}
+
+  /* success */
+  .success{text-align:center;padding:36px 22px}
+  .s-check{width:74px;height:74px;border-radius:50%;background:var(--green);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;animation:popIn .45s cubic-bezier(.2,1.6,.5,1)}
+  @keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+  .success h3{font-size:20px;font-weight:900;margin-bottom:5px}
+  .success .oid{font-size:13px;color:var(--muted);margin-bottom:20px}
+  .success .oid b{color:var(--ink)}
+  .s-steps{text-align:left;background:#f6f6fa;border-radius:14px;padding:16px;margin-bottom:16px}
+  .s-steps div{display:flex;gap:11px;font-size:13px;padding:6px 0;align-items:flex-start}
+  .s-steps .si{flex-shrink:0}
+  .s-priv{font-size:12.5px;color:var(--berry-dark);background:var(--berry-soft);border-radius:12px;padding:12px;line-height:1.55;margin-bottom:18px;font-weight:600}
+
+  /* toast */
+  #toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:11px 20px;border-radius:12px;z-index:1500;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
+  @media(min-width:900px){#toast{bottom:30px}}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+
+  .noresults{text-align:center;padding:50px 20px;color:var(--muted);display:none}
+  .noresults .nr-ic{font-size:46px;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ AGE GATE ═══════════ -->
+<div id="ageGate">
+  <div class="age-card">
+    <div class="age-logo">O</div>
+    <h2>Are you 18 or older?</h2>
+    <p>Oshh sells sexual wellness products intended for adults only. Please confirm your age to continue.</p>
+    <button class="age-yes" onclick="ageYes()">Yes, I am 18 or older</button>
+    <button class="age-no" onclick="ageNo()">No, take me back</button>
+    <div class="age-fine">By entering you agree that you are of legal age. We deliver every order in plain, unmarked packaging — your privacy is our promise. 🔒</div>
+  </div>
+</div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <div class="head-top">
+    <div class="brand">
+      <div class="b-mark">O</div>
+      <div class="brand-txt"><b>Oshh</b><small>wellness store</small></div>
+    </div>
+    <div class="deliv">
+      <b>⚡ Discreet delivery in 24–48 hrs</b>
+      <span>📍 Salt Lake, Kolkata 700091 ▾</span>
+    </div>
+    <button class="head-cart" onclick="openCart()">
+      🛒 <span class="hc-txt">Cart</span>
+      <span class="badge" id="badgeTop">0</span>
+    </button>
+  </div>
+  <div class="search-row">
+    <div class="search-box">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder='Search "condoms"' autocomplete="off">
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main id="mainArea">
+
+  <div class="banners" id="bannersRow">
+    <div class="banner bn-1">
+      <div class="b-kick">First order offer</div>
+      <h3>FLAT 20% OFF</h3>
+      <p>Use code <b>FIRST20</b> at checkout · min. order ₹299</p>
+      <div class="b-emoji">🎉</div>
+    </div>
+    <div class="banner bn-2">
+      <div class="b-kick">Our promise</div>
+      <h3>100% Discreet. Always.</h3>
+      <p>Plain box · no brand on the label or the bill</p>
+      <div class="b-emoji">📦</div>
+    </div>
+    <div class="banner bn-3">
+      <div class="b-kick">Shipping</div>
+      <h3>FREE delivery above ₹499</h3>
+      <p>Pan-India · COD &amp; UPI accepted</p>
+      <div class="b-emoji">🚚</div>
+    </div>
+    <div class="banner bn-4" onclick="location.href='seller.html'" style="cursor:pointer">
+      <div class="b-kick">Marketplace</div>
+      <h3>Sell on Oshh →</h3>
+      <p>Open your shop in 2 minutes · keep 90% of every sale</p>
+      <div class="b-emoji">🏪</div>
+    </div>
+  </div>
+
+  <div class="trust rv">
+    <div><div class="t-ic">📦</div><b>Plain unmarked packaging</b></div>
+    <div><div class="t-ic">🧾</div><b>No brand on your bill</b></div>
+    <div><div class="t-ic">✅</div><b>100% genuine products</b></div>
+    <div><div class="t-ic">🔒</div><b>Private &amp; secure checkout</b></div>
+  </div>
+
+  <!-- Bestsellers rail -->
+  <section class="sec" id="sec-best">
+    <div class="sec-head"><h2>Bestsellers 🔥</h2></div>
+    <div class="rail" id="rail-best"></div>
+  </section>
+
+  <!-- Category grids (rendered by JS) -->
+  <div id="catSections"></div>
+
+  <div class="noresults" id="noResults">
+    <div class="nr-ic">🔍</div>
+    <b>No products found</b>
+    <p style="font-size:13px;margin-top:4px">Try a different search — e.g. "condom", "book", "massage"</p>
+  </div>
+
+  <!-- WHY US -->
+  <div class="why rv">
+    <div class="why-card">
+      <h2>Why shop at <span>Oshh</span>?</h2>
+      <div class="why-grid">
+        <div class="why-item"><div class="w-ic">🤫</div><div><b>Nobody will ever know</b><p>Plain brown box, neutral sender name, and your bank statement never shows what you bought. Even the delivery person doesn't know.</p></div></div>
+        <div class="why-item"><div class="w-ic">🎓</div><div><b>Awareness first</b><p>We're not just a store — every product page teaches you how to choose and use products safely. Knowledge is the best protection.</p></div></div>
+        <div class="why-item"><div class="w-ic">💯</div><div><b>Only genuine, body-safe products</b><p>Sourced from authorised distributors. Skin-safe, tested materials — because your body deserves better than cheap fakes.</p></div></div>
+        <div class="why-item"><div class="w-ic">💬</div><div><b>Judgement-free support</b><p>Questions about sizes, first-time use, or safety? Chat with us on WhatsApp — friendly, private, zero judgement.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-grid">
+      <div>
+        <h4>Oshh — wellness store</h4>
+        <p>India's friendly sexual wellness store. We believe sexual health is health — no shame, no whispers, just genuine products, honest guidance and total privacy. Salt Lake, Kolkata.</p>
+      </div>
+      <div>
+        <h4>Policies</h4>
+        <ul>
+          <li>🔞 18+ only — age verified at entry</li>
+          <li>📦 Discreet shipping &amp; private billing</li>
+          <li>↩️ No returns on opened intimate items (hygiene)</li>
+          <li>🚚 Free shipping above ₹499 · COD available</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li>💬 WhatsApp: +91 XXXXX XXXXX</li>
+          <li>✉️ care@oshh.in</li>
+          <li>🕘 10 AM – 8 PM, Mon–Sat</li>
+          <li>🏪 <a href="seller.html" style="color:var(--berry);font-weight:700">Become a seller on Oshh →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      All products are sold for personal wellness use by adults (18+). We do not sell medicines or prescription items. Product images are illustrative placeholders in this demo. <b>This is a demo website — online payment is not live yet; no real orders are processed.</b> © 2026 Oshh.
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════ BOTTOM NAV ═══════════ -->
+<nav class="bnav">
+  <button class="on" onclick="goHome()"><span class="b-ic">🏠</span>Home</button>
+  <button onclick="focusSearch()"><span class="b-ic">🔍</span>Search</button>
+  <button onclick="openCart()" style="position:relative"><span class="b-ic">🛒</span>Cart<span class="badge" id="badgeNav">0</span></button>
+  <button onclick="openWA()"><span class="b-ic">💬</span>Help</button>
+</nav>
+
+<!-- ═══════════ PRODUCT SHEET ═══════════ -->
+<div class="ovl" id="ovlProduct" onclick="if(event.target===this)closeOvl('ovlProduct')">
+  <div class="sheet" id="productSheet"></div>
+</div>
+
+<!-- ═══════════ CART ═══════════ -->
+<div class="ovl" id="ovlCart" onclick="if(event.target===this)closeOvl('ovlCart')">
+  <div class="sheet">
+    <div class="sheet-head"><b>My Cart</b><button class="x-btn" onclick="closeOvl('ovlCart')">✕</button></div>
+    <div id="cartBody"></div>
+  </div>
+</div>
+
+<!-- ═══════════ CHECKOUT ═══════════ -->
+<div class="ovl" id="ovlCheckout" onclick="if(event.target===this)closeOvl('ovlCheckout')">
+  <div class="sheet">
+    <div class="sheet-head"><b>Checkout</b><button class="x-btn" onclick="closeOvl('ovlCheckout')">✕</button></div>
+    <div id="checkoutBody"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ═══════════════════ CONFIG — change your details here ═══════════════════ */
+const STORE_NAME = "Oshh";                 // NOTE FOR SETUP: your brand name
+const WA_NUMBER  = "91XXXXXXXXXX";         // NOTE FOR SETUP: your WhatsApp number, e.g. 919812345678
+const FREE_SHIP_ABOVE = 499;
+const DELIVERY_FEE = 35;
+
+/* ═══════════════════ PRODUCT CATALOGUE ═══════════════════
+   Tasteful, health-first wording everywhere. Add/edit freely. */
+const CATS = [
+  {id:"condoms",  name:"Condoms",             ic:"🛡️", tile:"tile-condoms"},
+  {id:"lube",     name:"Lubricants",          ic:"💧", tile:"tile-lube"},
+  {id:"wellness", name:"Wellness & Hygiene",  ic:"🌿", tile:"tile-wellness"},
+  {id:"books",    name:"Books",               ic:"📚", tile:"tile-books"},
+  {id:"cards",    name:"Cards & Games",       ic:"🎴", tile:"tile-cards"},
+  {id:"toys",     name:"Massagers & Toys",    ic:"✨", tile:"tile-toys"},
+  {id:"bdsm",     name:"Kink (Beginner)",     ic:"🎀", tile:"tile-bdsm"},
+];
+
+const PRODUCTS = [
+  /* ═════════ HOW TO ADD A REAL PRODUCT ═════════
+     1. Put the product photo in the folder:  oshh-store-demo/img/
+        (square photo, ~800x800px, .jpg — compress at squoosh.app)
+     2. Copy the template below (from { to },) and paste it AFTER this
+        comment block ends — right below the line "Condoms" heading.
+     3. id must be UNIQUE (never repeat). cat must be one of:
+        condoms | lube | wellness | books | cards | toys | bdsm
+     4. price = YOUR selling price. mrp = printed MRP (never sell above MRP).
+     5. img is OPTIONAL — delete that line and the emoji (em) shows instead.
+     6. adult:1 shows the 18+ badge (use for toys / kink / adult games).
+
+  {id:"c99", cat:"condoms", em:"🛡️",
+   img:"img/my-product-photo.jpg",
+   name:"Brand Name Product Name", qty:"Pack of 10",
+   price:249, mrp:299, r:4.5, rc:"120", adult:0,
+   desc:"One or two honest sentences about the product.",
+   hi:["Highlight one","Highlight two","Highlight three"]},
+  ═══════════════════════════════════════════════ */
+
+  /* Condoms */
+  {id:"c1", cat:"condoms", em:"🛡️", name:"Ultra-Thin Condoms", qty:"Pack of 10", price:179, mrp:249, r:4.4, rc:"2.1k", best:1,
+   desc:"Super-thin lubricated latex condoms for a natural feel without compromising protection. Electronically tested, ISI marked.",
+   hi:["Extra thin for better sensation","Lubricated & electronically tested","Discreet plain-box delivery"]},
+  {id:"c2", cat:"condoms", em:"🛡️", name:"Extra-Dotted Condoms", qty:"Pack of 10", price:159, mrp:220, r:4.3, rc:"1.8k", best:1,
+   desc:"Raised dots for added stimulation. Lubricated, snug fit, reliable protection every time.",
+   hi:["1500+ raised dots","Natural rubber latex","ISI certified"]},
+  {id:"c3", cat:"condoms", em:"🍓", name:"Flavoured Condoms — Assorted", qty:"Pack of 12", price:199, mrp:299, r:4.2, rc:"960",
+   desc:"Strawberry, chocolate and vanilla flavoured condoms in one fun pack. Lubricated and fully protective.",
+   hi:["3 flavours in one pack","Pleasant aroma, no latex smell","Full protection, tested"]},
+  {id:"c4", cat:"condoms", em:"🛡️", name:"XL Size Condoms", qty:"Pack of 10", price:189, mrp:260, r:4.1, rc:"640",
+   desc:"Larger fit for comfort — because the right size matters for both safety and feel. Our size guide helps you choose.",
+   hi:["Broader fit, longer length","Includes size guide card","Lubricated latex"]},
+  {id:"c5", cat:"condoms", em:"🌿", name:"Non-Latex Condoms", qty:"Pack of 10", price:349, mrp:449, r:4.5, rc:"410",
+   desc:"For latex-sensitive skin — made from soft polyisoprene. Hypoallergenic, thin and skin-friendly.",
+   hi:["Latex-free (allergy safe)","Ultra soft material","Dermatologically friendly"]},
+
+  /* Lubricants */
+  {id:"l1", cat:"lube", em:"💧", name:"Water-Based Personal Lubricant", qty:"100 ml", price:299, mrp:399, r:4.6, rc:"1.4k", best:1,
+   desc:"Silky smooth, water-based and condom-safe. pH-balanced, non-sticky, easy to wash off. The essential everyone should own.",
+   hi:["Condom & toy safe","pH balanced, paraben-free","Non-sticky, easy cleanup"]},
+  {id:"l2", cat:"lube", em:"🍓", name:"Flavoured Lubricant — Strawberry", qty:"50 ml", price:249, mrp:329, r:4.3, rc:"720",
+   desc:"Sweet strawberry flavoured, water-based lubricant. Edible-grade ingredients, condom compatible.",
+   hi:["Tastes as good as it feels","Water-based & condom safe","No artificial stickiness"]},
+  {id:"l3", cat:"lube", em:"💠", name:"Silicone-Based Lubricant", qty:"50 ml", price:449, mrp:599, r:4.5, rc:"380",
+   desc:"Long-lasting silicone formula that never dries out. A little goes a long way. Not for use with silicone toys.",
+   hi:["Ultra long-lasting glide","Waterproof formula","Condom compatible"]},
+  {id:"l4", cat:"lube", em:"🌡️", name:"Warming Massage Gel", qty:"30 ml", price:329, mrp:449, r:4.1, rc:"210",
+   desc:"Gentle warming sensation on contact. Perfect for couples' massage — skin-safe and dermatologically tested.",
+   hi:["Mild warming effect","Skin-safe ingredients","Great for couples massage"]},
+
+  /* Wellness */
+  {id:"w1", cat:"wellness", em:"🧴", name:"Intimate Wash — Women", qty:"100 ml", price:249, mrp:349, r:4.5, rc:"3.2k", best:1,
+   desc:"pH 3.5 balanced everyday intimate hygiene wash with lactic acid and tea-tree. Soap-free and gentle.",
+   hi:["pH 3.5 — gynaecologist tested","Soap & paraben free","Everyday gentle use"]},
+  {id:"w2", cat:"wellness", em:"🧴", name:"Intimate Wash — Men", qty:"100 ml", price:249, mrp:349, r:4.4, rc:"1.1k",
+   desc:"pH balanced hygiene wash made for men. Fresh, gentle, dermatologically tested.",
+   hi:["Made for male skin pH","Cooling fresh feel","Soap-free formula"]},
+  {id:"w3", cat:"wellness", em:"🌸", name:"Intimate Wipes", qty:"Pack of 25", price:149, mrp:199, r:4.3, rc:"890",
+   desc:"Biodegradable, pH-friendly wipes for on-the-go freshness. Alcohol-free and fragrance-gentle.",
+   hi:["Biodegradable material","Alcohol & paraben free","Purse-friendly pack"]},
+  {id:"w4", cat:"wellness", em:"🧪", name:"Pregnancy Test Kit (2 tests)", qty:"Pack of 2", price:119, mrp:160, r:4.7, rc:"5.4k", best:1,
+   desc:"99% accurate early-detection home pregnancy test. Results in 5 minutes. Delivered discreetly, always.",
+   hi:["99% accuracy in 5 min","2 tests included","Extra-discreet packaging"]},
+  {id:"w5", cat:"wellness", em:"🕯️", name:"Massage Candle — Vanilla", qty:"120 g", price:499, mrp:699, r:4.4, rc:"260",
+   desc:"Soy-wax candle that melts into warm massage oil. Sets the mood and pampers the skin — a favourite couples' gift.",
+   hi:["Melts into warm massage oil","Natural soy wax + shea","Beautiful gift-ready jar"]},
+
+  /* Books */
+  {id:"b1", cat:"books", em:"📕", name:"The Complete Guide to Intimacy", qty:"Paperback · 240 pages", price:399, mrp:550, r:4.6, rc:"780", best:1,
+   desc:"A modern, science-based guide to intimacy, communication and connection for Indian couples. Zero cringe, all confidence.",
+   hi:["Written by certified educators","Practical chapter exercises","Bestselling wellness title"]},
+  {id:"b2", cat:"books", em:"📗", name:"Talking to Teens About Consent", qty:"Paperback · 180 pages", price:349, mrp:450, r:4.8, rc:"520",
+   desc:"For parents and teachers — how to have healthy, age-appropriate conversations about consent, boundaries and safety.",
+   hi:["Age-appropriate scripts","Recommended by counsellors","Builds safer families"]},
+  {id:"b3", cat:"books", em:"📘", name:"Her Pleasure: A Modern Guide", qty:"Paperback · 210 pages", price:379, mrp:499, r:4.7, rc:"640",
+   desc:"A warm, empowering book about women's wellness and pleasure — myth-busting, body-positive and medically reviewed.",
+   hi:["Medically reviewed content","Myth-busting & body positive","Great gift for partners"]},
+  {id:"b4", cat:"books", em:"📙", name:"Mindful Intimacy & Relationships", qty:"Paperback · 190 pages", price:329, mrp:420, r:4.5, rc:"310",
+   desc:"Blends mindfulness with relationship science — stress, phones and distance, and how couples reconnect.",
+   hi:["Mindfulness-based approach","Real couple case studies","Easy weekend read"]},
+
+  /* Cards & Games */
+  {id:"g1", cat:"cards", em:"💬", name:"Couples' Conversation Cards", qty:"52 cards", price:299, mrp:399, r:4.6, rc:"430", best:1,
+   desc:"52 thoughtful questions that take couples from small talk to real talk. Date nights will never be boring again.",
+   hi:["52 deep-dive questions","Perfect date-night ritual","Beautiful gift box"]},
+  {id:"g2", cat:"cards", em:"🎴", name:"Naughty or Nice — Party Game", qty:"100 cards · 18+", price:399, mrp:549, r:4.4, rc:"350", adult:1,
+   desc:"The adults-only party card game of dares, confessions and laughs. For house parties where everyone's 18+.",
+   hi:["100 hilarious dare cards","Icebreaker for adult parties","18+ only"]},
+  {id:"g3", cat:"cards", em:"❤️", name:"Date Night Idea Deck", qty:"60 cards", price:279, mrp:380, r:4.5, rc:"280",
+   desc:"60 ready-made date ideas from ₹0 to fancy — scratch-off style so every date stays a surprise.",
+   hi:["Scratch-off surprise format","Budget to premium ideas","Cute anniversary gift"]},
+  {id:"g4", cat:"cards", em:"🤝", name:"Consent & Communication Deck", qty:"40 cards", price:249, mrp:330, r:4.7, rc:"190",
+   desc:"A gentle card deck that helps partners talk about comfort, boundaries and consent — designed with counsellors.",
+   hi:["Designed with counsellors","Builds trust & comfort","Great for new couples"]},
+
+  /* Toys */
+  {id:"t1", cat:"toys", em:"💄", name:"Bullet Massager", qty:"10 speeds · USB", price:899, mrp:1499, r:4.5, rc:"1.2k", best:1, adult:1,
+   desc:"Compact, whisper-quiet personal massager with 10 modes. Body-safe silicone, USB rechargeable, travel-friendly.",
+   hi:["Whisper-quiet motor","Body-safe silicone","USB rechargeable"]},
+  {id:"t2", cat:"toys", em:"🪄", name:"Body Wand Massager", qty:"20 modes · cordless", price:1799, mrp:2999, r:4.6, rc:"860", adult:1,
+   desc:"Powerful cordless wand for full-body relaxation and muscle relief. 20 intensity patterns, ultra-soft touch head.",
+   hi:["20 vibration patterns","Cordless & rechargeable","Soft-touch medical silicone"]},
+  {id:"t3", cat:"toys", em:"⭕", name:"Vibrating Couples' Ring", qty:"Rechargeable", price:699, mrp:1199, r:4.3, rc:"540", adult:1,
+   desc:"Stretchy body-safe ring designed for couples. Quiet motor, 30-min runtime, waterproof.",
+   hi:["Designed for couples","Waterproof & quiet","Body-safe stretch silicone"]},
+  {id:"t4", cat:"toys", em:"✨", name:"Personal Massager — Classic", qty:"2 speeds · battery", price:499, mrp:899, r:4.2, rc:"720", adult:1,
+   desc:"The simple, affordable starter massager. Smooth body-safe finish, two speeds, easy to clean.",
+   hi:["Beginner friendly","Easy to clean","Pocket of privacy — plain box"]},
+
+  /* Kink (beginner, tasteful) */
+  {id:"k1", cat:"bdsm", em:"🎀", name:"Satin Blindfold", qty:"Free size", price:299, mrp:499, r:4.5, rc:"380", best:1, adult:1,
+   desc:"Soft double-layered satin blindfold. Heightens the senses — the classic, gentle first step for curious couples.",
+   hi:["Ultra-soft satin, no pressure","Elastic comfortable fit","Beginner friendly"]},
+  {id:"k2", cat:"bdsm", em:"🔗", name:"Plush Soft Cuffs", qty:"Pair · quick-release", price:499, mrp:799, r:4.4, rc:"290", adult:1,
+   desc:"Fur-lined comfortable cuffs with instant quick-release — safety first, always. For consenting adults exploring together.",
+   hi:["Quick-release safety design","Soft plush lining","No keys needed — ever"]},
+  {id:"k3", cat:"bdsm", em:"🪶", name:"Feather Tickler", qty:"1 piece", price:249, mrp:399, r:4.3, rc:"210", adult:1,
+   desc:"Soft feather tickler for playful, gentle sensation play. The friendliest introduction to sensory exploration.",
+   hi:["Gentle sensory play","Soft natural feathers","Perfect add-on gift"]},
+  {id:"k4", cat:"bdsm", em:"🎁", name:"Beginner's Couples Kit", qty:"Blindfold + cuffs + tickler", price:899, mrp:1599, r:4.6, rc:"450", adult:1,
+   desc:"Everything a curious couple needs to start: satin blindfold, plush quick-release cuffs and feather tickler, with a consent-first guide card.",
+   hi:["3 beginner items + guide","Consent-first instruction card","Save ₹700 vs buying separately"]},
+];
+
+/* ═══════════════════ MARKETPLACE: merge seller products ═══════════════════
+   Sellers add products in seller.html (Seller Hub). Live ones appear here
+   automatically, marked "by <shop name>". Manage them in admin.html. */
+let SELLER_PRODUCTS = [];
+try { SELLER_PRODUCTS = (JSON.parse(localStorage.getItem("oshh_seller_products")||"[]")).filter(p=>p.live!==false) } catch(e){}
+const ALL = [...PRODUCTS, ...SELLER_PRODUCTS];
+
+/* ═══════════════════ STATE ═══════════════════ */
+let cart = {};                       // id -> qty
+let activeChip = "all";
+let currentSheetId = null;
+let payMethod = "upi";
+let buyerInfo = {};
+
+try { cart = JSON.parse(localStorage.getItem("oshh_cart")||"{}") } catch(e){ cart={} }
+const saveCart = () => localStorage.setItem("oshh_cart", JSON.stringify(cart));
+const P = id => ALL.find(p=>p.id===id);
+// drop cart items whose product was deleted/hidden by a seller or admin
+for(const k of Object.keys(cart)) if(!P(k)) delete cart[k];
+const tileOf = p => CATS.find(c=>c.id===p.cat).tile;
+/* real photo if the product has an img field; emoji fallback (also if photo fails to load) */
+const mediaOf = p => p.img
+  ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display=''"><span style="display:none">${p.em}</span>`
+  : p.em;
+const offPct = p => Math.round((1 - p.price/p.mrp)*100);
+const rup = n => "₹"+n.toLocaleString("en-IN");
+
+/* ═══════════════════ AGE GATE ═══════════════════ */
+if(localStorage.getItem("oshh_age_ok")==="1") document.getElementById("ageGate").style.display="none";
+function ageYes(){ localStorage.setItem("oshh_age_ok","1"); document.getElementById("ageGate").style.display="none"; }
+function ageNo(){ window.location.href="https://www.google.com"; }
+
+/* ═══════════════════ RENDER: CHIPS ═══════════════════ */
+function renderChips(){
+  const el = document.getElementById("chips");
+  el.innerHTML = `<button class="chip ${activeChip==='all'?'on':''}" onclick="setChip('all')">🏠 All</button>` +
+    CATS.map(c=>`<button class="chip ${activeChip===c.id?'on':''}" onclick="setChip('${c.id}')">${c.ic} ${c.name}</button>`).join("");
+}
+function setChip(id){
+  activeChip=id;
+  document.getElementById("searchInput").value="";
+  renderChips(); renderSections();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ═══════════════════ RENDER: CARDS ═══════════════════ */
+function cardHTML(p){
+  return `<div class="p-card" onclick="openProduct('${p.id}')">
+    <div class="p-img ${tileOf(p)}">
+      ${offPct(p)>0?`<span class="off">${offPct(p)}% OFF</span>`:''}
+      ${p.adult?'<span class="adult">18+</span>':''}
+      ${mediaOf(p)}
+    </div>
+    <div class="p-body">
+      <div class="p-name">${p.name}</div>
+      <div class="p-qty">${p.qty}${p.shop?` · <span class="p-shop">by ${p.shop}</span>`:''}</div>
+      <div class="p-rate">★ ${p.r} <small>(${p.rc})</small></div>
+      <div class="p-foot">
+        <div class="p-price"><b>${rup(p.price)}</b><s>${rup(p.mrp)}</s></div>
+        <div class="add-zone" data-id="${p.id}" onclick="event.stopPropagation()">${addZoneHTML(p.id)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+function addZoneHTML(id){
+  const q = cart[id]||0;
+  if(!q) return `<button class="btn-add" onclick="addToCart('${id}')">ADD</button>`;
+  return `<div class="stepper">
+    <button onclick="decItem('${id}')">−</button><span>${q}</span><button onclick="incItem('${id}')">+</button>
+  </div>`;
+}
+
+/* ═══════════════════ RENDER: SECTIONS ═══════════════════ */
+function renderSections(){
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const secBest = document.getElementById("sec-best");
+  const banners = document.getElementById("bannersRow");
+  const holder = document.getElementById("catSections");
+  const noRes = document.getElementById("noResults");
+
+  if(q){
+    banners.style.display="none"; secBest.style.display="none";
+    const hits = ALL.filter(p => (p.name+" "+p.qty+" "+p.desc+" "+(p.shop||"")+" "+CATS.find(c=>c.id===p.cat).name).toLowerCase().includes(q));
+    holder.innerHTML = hits.length ? `<section class="sec">
+      <div class="sec-head"><h2>Results for "${q}"</h2><span>${hits.length} found</span></div>
+      <div class="grid">${hits.map(cardHTML).join("")}</div></section>` : "";
+    noRes.style.display = hits.length ? "none":"block";
+    return;
+  }
+
+  noRes.style.display="none";
+  banners.style.display = activeChip==="all" ? "flex":"none";
+  secBest.style.display = activeChip==="all" ? "block":"none";
+  if(activeChip==="all"){
+    document.getElementById("rail-best").innerHTML = ALL.filter(p=>p.best).map(cardHTML).join("");
+  }
+  const cats = activeChip==="all" ? CATS : CATS.filter(c=>c.id===activeChip);
+  holder.innerHTML = cats.map(c=>{
+    const items = ALL.filter(p=>p.cat===c.id);
+    return `<section class="sec">
+      <div class="sec-head"><h2>${c.ic} ${c.name}</h2><span>${items.length} items</span></div>
+      <div class="grid">${items.map(cardHTML).join("")}</div>
+    </section>`;
+  }).join("");
+}
+
+/* ═══════════════════ CART OPS ═══════════════════ */
+function addToCart(id){ cart[id]=(cart[id]||0)+1; saveCart(); syncUI(); toast("Added to cart ✓"); }
+function incItem(id){ cart[id]=(cart[id]||0)+1; saveCart(); syncUI(); }
+function decItem(id){
+  if(!cart[id]) return;
+  cart[id]--; if(cart[id]<=0) delete cart[id];
+  saveCart(); syncUI();
+}
+const cartCount = () => Object.values(cart).reduce((a,b)=>a+b,0);
+const cartTotal = () => Object.entries(cart).reduce((s,[id,q])=>s+P(id).price*q,0);
+const cartMRP   = () => Object.entries(cart).reduce((s,[id,q])=>s+P(id).mrp*q,0);
+
+function syncUI(){
+  // badges
+  const n = cartCount();
+  ["badgeTop","badgeNav"].forEach(bid=>{
+    const b=document.getElementById(bid); b.textContent=n; b.classList.toggle("on",n>0);
+  });
+  // every add-zone on the page
+  document.querySelectorAll(".add-zone").forEach(z=>{ z.innerHTML = addZoneHTML(z.dataset.id); });
+  // cart drawer if open
+  if(document.getElementById("ovlCart").classList.contains("open")) renderCart();
+}
+
+/* ═══════════════════ PRODUCT SHEET ═══════════════════ */
+function openProduct(id){
+  currentSheetId=id;
+  const p=P(id);
+  document.getElementById("productSheet").innerHTML = `
+    <div class="sheet-head"><b>Product details</b><button class="x-btn" onclick="closeOvl('ovlProduct')">✕</button></div>
+    <div class="ps-img ${tileOf(p)}">${p.adult?'<span class="adult" style="position:absolute;top:12px;right:12px;z-index:2;background:#1c1c28;color:#fff;font-size:11px;font-weight:800;padding:5px 8px;border-radius:8px">18+</span>':''}${mediaOf(p)}</div>
+    <div class="ps-body">
+      <h3>${p.name}</h3>
+      <div class="ps-qty">${p.qty} · Sold by <b style="color:var(--berry)">${p.shop||STORE_NAME}</b></div>
+      <div class="ps-rate">★ ${p.r} <small>(${p.rc} ratings)</small></div>
+      <div class="ps-price"><b>${rup(p.price)}</b>${offPct(p)>0?`<s>${rup(p.mrp)}</s><span class="off-pill">${offPct(p)}% OFF</span>`:''}</div>
+      <p class="ps-desc">${p.desc}</p>
+      <ul class="ps-his">${p.hi.map(h=>`<li>${h}</li>`).join("")}</ul>
+      <div class="ps-priv">🔒 Ships in a plain unmarked box. The bill never mentions the product or "${STORE_NAME}" — 100% private.</div>
+      <div class="ps-actions">
+        <div class="add-zone" data-id="${p.id}">${addZoneHTML(p.id)}</div>
+        <button class="btn-buy" onclick="buyNow('${p.id}')">Buy Now</button>
+      </div>
+    </div>`;
+  openOvl("ovlProduct");
+}
+function buyNow(id){ if(!cart[id]) { cart[id]=1; saveCart(); syncUI(); } closeOvl("ovlProduct"); openCart(); }
+
+/* ═══════════════════ CART DRAWER ═══════════════════ */
+function openCart(){ renderCart(); openOvl("ovlCart"); }
+function renderCart(){
+  const body=document.getElementById("cartBody");
+  const n=cartCount();
+  if(!n){
+    body.innerHTML=`<div class="cart-empty">
+      <div class="ce-ic">🛒</div><b>Your cart is empty</b>
+      <p>Everything ships in a plain box — go on, treat yourself.</p>
+      <button onclick="closeOvl('ovlCart')">Start shopping</button></div>`;
+    return;
+  }
+  const total=cartTotal(), mrp=cartMRP(), save=mrp-total;
+  const ship = total>=FREE_SHIP_ABOVE?0:DELIVERY_FEE;
+  body.innerHTML = `
+    <div class="savings">🎉 You are saving ${rup(save)} on this order!</div>
+    ${Object.entries(cart).map(([id,q])=>{const p=P(id);return `
+      <div class="c-item">
+        <div class="c-img ${tileOf(p)}">${mediaOf(p)}</div>
+        <div class="c-info"><b>${p.name}</b><small>${p.qty}</small><span class="c-pr">${rup(p.price)} <s style="color:#a0a0b0;font-weight:500;font-size:11px">${rup(p.mrp)}</s></span></div>
+        <div class="add-zone" data-id="${id}">${addZoneHTML(id)}</div>
+      </div>`}).join("")}
+    <div class="bill">
+      <h4>Bill details</h4>
+      <div class="bill-row"><span>Item total (MRP)</span><span>${rup(mrp)}</span></div>
+      <div class="bill-row"><span>Discount</span><span style="color:var(--green)">− ${rup(save)}</span></div>
+      <div class="bill-row"><span>Delivery fee</span><span>${ship?rup(ship):'<span class="free">FREE</span>'}</span></div>
+      ${ship?`<div class="bill-row" style="font-size:11.5px;color:var(--berry)"><span>Add ${rup(FREE_SHIP_ABOVE-total)} more for FREE delivery</span><span></span></div>`:""}
+      <div class="bill-row total"><span>To pay</span><span>${rup(total+ship)}</span></div>
+    </div>
+    <div class="cart-priv">📦 <b>Privacy promise:</b> plain unmarked box · neutral sender name · no product name on the bill or bank statement.</div>
+    <div class="cart-cta"><button class="btn-checkout" onclick="openCheckout()"><span>${n} item${n>1?"s":""} · ${rup(total+ship)}</span><span>Proceed to Checkout →</span></button></div>`;
+}
+
+/* ═══════════════════ CHECKOUT ═══════════════════ */
+function openCheckout(){
+  closeOvl("ovlCart");
+  renderCheckout(1);
+  openOvl("ovlCheckout");
+}
+function renderCheckout(step){
+  const body=document.getElementById("checkoutBody");
+  const total=cartTotal(); const ship= total>=FREE_SHIP_ABOVE?0:DELIVERY_FEE;
+  if(step===1){
+    body.innerHTML=`
+      <div class="co-steps"><div class="co-step on">1. Address</div><div class="co-step">2. Payment</div></div>
+      <div class="co-body">
+        <div class="fld"><label>Full name</label><input id="fName" placeholder="e.g. R. Sharma" value=""></div>
+        <div class="fld"><label>Phone (WhatsApp)</label><input id="fPhone" inputmode="numeric" placeholder="10-digit mobile number"></div>
+        <div class="fld-row">
+          <div class="fld"><label>PIN code</label><input id="fPin" inputmode="numeric" placeholder="700091"></div>
+          <div class="fld"><label>City</label><input id="fCity" value="Kolkata"></div>
+        </div>
+        <div class="fld"><label>Full address</label><textarea id="fAddr" rows="2" placeholder="Flat / house no, street, block…"></textarea></div>
+        <div class="co-note">📦 Your parcel arrives in a <b>plain brown box</b> with a neutral sender name — nobody can tell what's inside.</div>
+        <button class="btn-primary" onclick="checkoutStep2()">Continue to Payment →</button>
+      </div>`;
+  } else {
+    body.innerHTML=`
+      <div class="co-steps"><div class="co-step" style="color:var(--green);border-color:var(--green)">✓ Address</div><div class="co-step on">2. Payment</div></div>
+      <div class="co-body">
+        <div class="pay-opt ${payMethod==='upi'?'on':''}" onclick="setPay('upi')"><span class="po-ic">📱</span><div><b>UPI</b><small>GPay, PhonePe, Paytm — pay now, statement shows a neutral name</small></div><span class="radio"></span></div>
+        <div class="pay-opt ${payMethod==='card'?'on':''}" onclick="setPay('card')"><span class="po-ic">💳</span><div><b>Credit / Debit Card</b><small>Secure card payment — private billing descriptor</small></div><span class="radio"></span></div>
+        <div class="pay-opt ${payMethod==='cod'?'on':''}" onclick="setPay('cod')"><span class="po-ic">💵</span><div><b>Cash / UPI on Delivery</b><small>Pay only when your plain-box parcel arrives</small></div><span class="radio"></span></div>
+        <div class="co-note">⚠️ <b>Demo mode:</b> this is a demonstration store — no real payment will be taken and no order will be shipped.</div>
+        <button class="btn-primary" onclick="placeOrder()">Place Order · ${rup(total+ship)}</button>
+      </div>`;
+  }
+}
+function checkoutStep2(){
+  const name=document.getElementById("fName").value.trim();
+  const phone=document.getElementById("fPhone").value.trim();
+  if(!name||phone.length<10){ toast("Please fill your name & 10-digit phone"); return; }
+  buyerInfo={name,phone,pin:document.getElementById("fPin").value.trim(),
+             city:document.getElementById("fCity").value.trim(),
+             addr:document.getElementById("fAddr").value.trim()};
+  renderCheckout(2);
+}
+function setPay(m){ payMethod=m; renderCheckout(2); }
+function placeOrder(){
+  const oid = "OSH-"+Math.floor(100000+Math.random()*900000);
+  /* record the order so sellers (seller.html) and admin (admin.html) can see it */
+  try{
+    const items=Object.entries(cart).map(([id,q])=>{const p=P(id);
+      return {id, name:p.name, q, price:p.price, sellerId:p.sellerId||null, shop:p.shop||STORE_NAME}});
+    const total=cartTotal()+(cartTotal()>=FREE_SHIP_ABOVE?0:DELIVERY_FEE);
+    const orders=JSON.parse(localStorage.getItem("oshh_orders")||"[]");
+    orders.unshift({oid, date:new Date().toISOString(), items, total, pay:payMethod, buyer:buyerInfo});
+    localStorage.setItem("oshh_orders", JSON.stringify(orders));
+  }catch(e){}
+  const body=document.getElementById("checkoutBody");
+  body.innerHTML=`
+    <div class="success">
+      <div class="s-check">✓</div>
+      <h3>Order placed!</h3>
+      <div class="oid">Order ID <b>${oid}</b> · ${payMethod==="cod"?"Pay on delivery":"Payment successful (demo)"}</div>
+      <div class="s-steps">
+        <div><span class="si">📦</span><span><b>Today:</b> packed in a plain, unmarked box</span></div>
+        <div><span class="si">🚚</span><span><b>Tomorrow:</b> shipped with a neutral sender name</span></div>
+        <div><span class="si">🏠</span><span><b>In 24–48 hrs:</b> delivered to your door, privately</span></div>
+      </div>
+      <div class="s-priv">🔒 No product names on the label, the bill, or your bank statement. What you buy is nobody's business but yours.</div>
+      <button class="btn-primary" onclick="finishOrder()">Continue Shopping</button>
+    </div>`;
+  cart={}; saveCart(); syncUI();
+}
+function finishOrder(){ closeOvl("ovlCheckout"); window.scrollTo({top:0,behavior:"smooth"}); }
+
+/* ═══════════════════ OVERLAY / NAV / MISC ═══════════════════ */
+function openOvl(id){ document.getElementById(id).classList.add("open"); document.body.style.overflow="hidden"; }
+function closeOvl(id){ document.getElementById(id).classList.remove("open"); document.body.style.overflow=""; }
+function goHome(){ setChip("all"); }
+function focusSearch(){ window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>document.getElementById("searchInput").focus(),350); }
+function openWA(){ window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Hi "+STORE_NAME+"! I have a question about a product."),"_blank"); }
+
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),1800);
+}
+
+document.getElementById("searchInput").addEventListener("input", renderSections);
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* init */
+renderChips(); renderSections(); syncUI();
+</script>
+</body>
+</html>
